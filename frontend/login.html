@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Iniciar Sesión - Data Center</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: #f3f5f8;
+      color: #334155;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .card {
+      background-color: #ffffff;
+      width: 100%;
+      max-width: 380px;
+      padding: 2.25rem 2rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+      border: 1px solid #e2e8f0;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 1.75rem;
+    }
+
+    .header h1 {
+      font-size: 1.45rem;
+      color: #1e293b;
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+    }
+
+    .header p {
+      font-size: 0.9rem;
+      color: #64748b;
+    }
+
+    .form-group {
+      margin-bottom: 1.15rem;
+    }
+
+    label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: #475569;
+      margin-bottom: 0.4rem;
+    }
+
+    .password-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    input {
+      width: 100%;
+      padding: 0.65rem 0.85rem;
+      font-size: 0.95rem;
+      color: #1e293b;
+      background-color: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      transition: border-color 0.2s, background-color 0.2s;
+    }
+
+    input:focus {
+      outline: none;
+      background-color: #ffffff;
+      border-color: #3b82f6;
+    }
+
+    .btn-toggle {
+      position: absolute;
+      right: 0.75rem;
+      background: none;
+      border: none;
+      color: #64748b;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    .btn-toggle:hover {
+      color: #1e293b;
+    }
+
+    details {
+      margin-bottom: 1.35rem;
+      font-size: 0.85rem;
+      color: #64748b;
+    }
+
+    summary {
+      cursor: pointer;
+      color: #3b82f6;
+      user-select: none;
+      margin-bottom: 0.5rem;
+    }
+
+    .particle-fields {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      padding-top: 0.5rem;
+    }
+
+    .particle-fields input {
+      font-size: 0.85rem;
+      padding: 0.5rem 0.7rem;
+    }
+
+    .btn-login {
+      width: 100%;
+      padding: 0.75rem;
+      background-color: #2563eb;
+      color: #ffffff;
+      font-size: 0.95rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+
+    .btn-login:hover {
+      background-color: #1d4ed8;
+    }
+
+    .mensaje {
+      display: none;
+      margin-top: 1rem;
+      padding: 0.7rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      text-align: center;
+    }
+
+    .error {
+      background-color: #fef2f2;
+      color: #b91c1c;
+      border: 1px solid #fecaca;
+    }
+
+    .exito {
+      background-color: #f0fdf4;
+      color: #15803d;
+      border: 1px solid #bbf7d0;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <div class="header">
+      <h1>Control de Data Center</h1>
+      <p>Ingresa tus datos para acceder al monitoreo</p>
+    </div>
+
+    <form id="loginForm">
+      <div class="form-group">
+        <label for="usuario">Usuario</label>
+        <input type="text" id="usuario" placeholder="Escribe tu usuario" required>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Contraseña</label>
+        <div class="password-box">
+          <input type="password" id="password" placeholder="Escribe tu contraseña" required>
+          <button type="button" class="btn-toggle" id="toggleBtn">Ver</button>
+        </div>
+      </div>
+
+      <details>
+        <summary>Configuración de Particle (Opcional)</summary>
+        <div class="particle-fields">
+          <input type="text" id="deviceId" placeholder="Device ID de tu Argon">
+          <input type="password" id="accessToken" placeholder="Access Token">
+        </div>
+      </details>
+
+      <button type="submit" class="btn-login">Iniciar sesión</button>
+
+      <div id="mensaje" class="mensaje"></div>
+    </form>
+  </div>
+
+  <script>
+    // Usuarios permitidos
+    const USUARIOS = [
+      { user: 'admin', pass: '1234', rol: 'Administrador' },
+      { user: 'tecnico', pass: 'argon', rol: 'Técnico' }
+    ];
+
+    const PARTICLE_DEFAULT = {
+      deviceId: 'e00fce68ce6885f40a76bd65',
+      accessToken: 'a7079a4362384c6a76ca9bacdb50982d3a90cac6'
+    };
+
+    const form = document.getElementById('loginForm');
+    const passwordInput = document.getElementById('password');
+    const toggleBtn = document.getElementById('toggleBtn');
+    const mensajeBox = document.getElementById('mensaje');
+
+    toggleBtn.addEventListener('click', () => {
+      const oculto = passwordInput.type === 'password';
+      passwordInput.type = oculto ? 'text' : 'password';
+      toggleBtn.textContent = oculto ? 'Ocultar' : 'Ver';
+    });
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const userVal = document.getElementById('usuario').value.trim();
+      const passVal = passwordInput.value;
+      const devIdVal = document.getElementById('deviceId').value.trim();
+      const tokenVal = document.getElementById('accessToken').value.trim();
+
+      const valido = USUARIOS.find(u => u.user === userVal && u.pass === passVal);
+
+      if (valido) {
+        sessionStorage.setItem('sesion_activa', JSON.stringify(valido));
+        sessionStorage.setItem('particle_datos', JSON.stringify({
+          deviceId: devIdVal || PARTICLE_DEFAULT.deviceId,
+          accessToken: tokenVal || PARTICLE_DEFAULT.accessToken
+        }));
+
+        mostrarMensaje(`Bienvenido, ${valido.rol}. Entrando...`, 'exito');
+        setTimeout(() => {
+          window.location.href = 'dashboard.html';
+        }, 1000);
+      } else {
+        mostrarMensaje('Usuario o contraseña incorrectos.', 'error');
+      }
+    });
+
+    function mostrarMensaje(texto, tipo) {
+      mensajeBox.textContent = texto;
+      mensajeBox.className = `mensaje ${tipo}`;
+      mensajeBox.style.display = 'block';
+    }
+  </script>
+</body>
+</html>
