@@ -113,7 +113,6 @@
 
                     </div>
 
-                    <!-- PUERTA EMERGENCIA -->
                     <div class="col-md-6">
 
                         <div class="monitor-card">
@@ -128,11 +127,41 @@
                             </p>
 
                             <p>Estado:
-                                <span id="estadoEmergencia">Cerrada</span>
+                                <span id="estadoEmg">Cerrada</span>
                             </p>
 
                             <span class="badge bg-success">
                                 Automático
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="row g-3 mt-3">
+
+                    <div class="col-md-6">
+
+                        <div class="monitor-card">
+
+                            <div class="d-flex justify-content-between">
+                                <h5>Temperatura del Data Center</h5>
+                                <i class="bi bi-thermometer-half fs-3"></i>
+                            </div>
+
+                            <h2 class="mt-4">
+                                <span id="temperatura">--</span> °C
+                            </h2>
+
+                            <p class="text-secondary">
+                                Lectura del sensor LM35
+                            </p>
+
+                            <span id="estadoTemperatura" class="badge bg-secondary">
+                                Esperando datos...
                             </span>
 
                         </div>
