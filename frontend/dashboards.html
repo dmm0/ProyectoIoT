@@ -64,7 +64,6 @@
 
             </header>
 
-
             <section class="content">
 
                 <h2>Dashboard</h2>
@@ -72,7 +71,6 @@
                     Monitoreo y administración del centro de datos.
                 </p>
 
-                <!-- CONTROL DE PUERTAS -->
                 <h4 class="mt-4 mb-3">Control de acceso</h4>
 
                 <div class="row g-3">
@@ -91,18 +89,18 @@
                                 Control manual
                             </p>
 
-                            <p>Estado:
+                            <p>
                                 <span id="estadoPuerta">Cerrada</span>
                             </p>
 
                             <div class="d-flex gap-2">
 
-                                <button class="btn btn-primary" id="btnAbrir">
+                                <button class="btn btn-primary" id="abrirPuerta">
                                     <i class="bi bi-door-open"></i>
                                     Abrir
                                 </button>
 
-                                <button class="btn btn-outline-light" id="btnCerrar">
+                                <button class="btn btn-outline-light" id="cerrarPuerta">
                                     <i class="bi bi-door-closed"></i>
                                     Cerrar
                                 </button>
@@ -126,8 +124,8 @@
                                 Control automático por temperatura
                             </p>
 
-                            <p>Estado:
-                                <span id="estadoEmg">Cerrada</span>
+                            <p>
+                                <span id="estadoEmergencia">Cerrada</span>
                             </p>
 
                             <span class="badge bg-success">
