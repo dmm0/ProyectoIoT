@@ -207,7 +207,7 @@
 
     const PARTICLE_DEFAULT = {
       deviceId: 'e00fce68ce6885f40a76bd65',
-      accessToken: 'a7079a4362384c6a76ca9bacdb50982d3a90cac6'
+      accessToken: 'b07b4203df27416acd67deb89e372ebf07fdcd56'
     };
 
     const form = document.getElementById('loginForm');
@@ -240,7 +240,7 @@
 
         mostrarMensaje(`Bienvenido, ${valido.rol}. Entrando...`, 'exito');
         setTimeout(() => {
-          window.location.href = 'dashboard.html';
+          window.location.href = 'dashboards.html';
         }, 1000);
       } else {
         mostrarMensaje('Usuario o contraseña incorrectos.', 'error');
