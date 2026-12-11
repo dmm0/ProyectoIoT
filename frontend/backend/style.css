@@ -85,20 +85,65 @@ body {
     justify-content: center;
 }
 
-/* RESPONSIVE */
+/* RESPONSIVE (Solo afecta a celulares) */
 
 @media (max-width: 768px) {
+    /* Oculta la barra lateral por defecto */
     .sidebar {
-        width: 75px;
+        width: 0;
+        padding: 0;
+        overflow: hidden;
     }
 
-    .sidebar .sidebar-header h4,
+    /* Al presionar el boton del menu reaparece */
+    .sidebar.collapsed {
+        width: 70px;
+        padding: 15px 10px;
+    }
+
+    .sidebar-header,
     .sidebar .sidebar-menu span {
         display: none;
     }
 
     .sidebar .sidebar-menu a {
         justify-content: center;
+    }
+
+    .topbar {
+        padding: 12px 15px;
+    }
+
+    .content {
+        padding: 16px;
+    }
+
+    .content > .row:not(.mt-3) > .col-md-6 {
+        width: 50%;
+    }
+
+    .monitor-card {
+        padding: 14px;
+    }
+
+    .monitor-card h5 {
+        font-size: 0.95rem;
+    }
+
+    .monitor-card p {
+        margin-top: 8px;
+        font-size: 0.85rem;
+    }
+
+    .monitor-card .d-flex.gap-2 {
+        flex-direction: column;
+    }
+
+    .monitor-card button {
+        min-width: auto;
+        width: 100%;
+        font-size: 0.85rem;
+        padding: 6px;
     }
 }
 
